@@ -6,6 +6,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\CustomerController;
 
 Route::get('/', function () {
     // return view('welcome');
@@ -23,6 +24,7 @@ Route::post('backend/logout', [LoginController::class, 'logoutBackend'])->name('
 // Route untuk User
 // Route::resource('backend/user', UserController::class)->middleware('auth');
 Route::resource('backend/user', UserController::class, ['as' => 'backend'])->middleware('auth');
+Route::get('/produk/detail/{id}', [ProdukController::class, 'detail'])->name('produk.detail');
 // Route untuk laporan user
 Route::get('backend/laporan/formuser', [UserController::class, 'formUser'])->name('backend.laporan.formuser')->middleware('auth');
 Route::post('backend/laporan/cetakuser', [UserController::class, 'cetakUser'])->name('backend.laporan.cetakuser')->middleware('auth');
@@ -40,3 +42,14 @@ Route::delete('foto-produk/{id}', [ProdukController::class, 'destroyFoto'])->nam
 // Route untuk laporan produk
 Route::get('backend/laporan/formproduk', [ProdukController::class, 'formProduk'])->name('backend.laporan.formproduk')->middleware('auth');
 Route::post('backend/laporan/cetakproduk', [ProdukController::class, 'cetakProduk'])->name('backend.laporan.cetakproduk')->middleware('auth');
+
+Route::get('/produk/kategori/{id}', [ProdukController::class,'produkKategori'])->name('produk.kategori');
+Route::get('/produk/all', [ProdukController::class, 'produkAll'])->name('produk.all');
+
+//API Google
+Route::get('/auth/redirect', [CustomerController::class, 'redirect'])->name('auth.redirect');
+Route::get('/auth/google/callback', [CustomerController::class, 'callback'])->name('auth.callback');
+// Logout
+Route::post('/logout', [CustomerController::class, 'logout'])->name('logout');
+Route::resource('backend/customer', CustomerController::class, ['as' => 'backend'])->middleware('auth');
+

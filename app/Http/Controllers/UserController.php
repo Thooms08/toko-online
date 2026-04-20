@@ -19,6 +19,8 @@ class UserController extends Controller
             'judul' => 'Data User',
             'index' => $user
         ]);
+
+        
     }
 
     /**
